@@ -3,29 +3,36 @@
 // https://make.fun/bounty/u-stephenc98-the-hundred-play-pitch-jam-03cea4bd
 //
 // The bounty asks for one original game pitch in exactly four lines
-// (Name, Hook, Core loop, Why replay), 1 to 800 characters of plain
-// text. This program writes exactly that pitch to /output/entry.txt
-// (or $MAKEFUN_OUTPUT_DIR/entry.txt locally).
+// (Name, Hook, Core loop, Why replay), 1 to 800 characters and at most
+// 120 words of plain text. This program writes exactly that pitch to
+// /output/entry.txt (or $MAKEFUN_OUTPUT_DIR/entry.txt locally).
 //
-// The pitch: "Crumb & Riddle", a bakery where every customer orders
-// in riddles. The hook is one sentence: a wrong bake costs the day's
-// reputation. The first thirty seconds are concrete — read the riddle,
-// pick one of twelve doughs and one of twenty fillings, and get the
-// loaf in the oven before the customer's patience runs out. Replay
-// comes from systems, not promises: a fresh deck of riddles every
-// morning, a crowd reshaped by yesterday's reviews, and a festival
-// every tenth day that unlocks a secret dough. The scope is a small
-// 2D game: one shop, one oven, a deck of riddles.
+// The pitch: "Secondhand Divinity", a pawnshop where retired gods pawn
+// their powers for rent money. The hook is one sentence: every relic
+// still remembers being divine. The first thirty seconds are concrete
+// — a god slides a relic across the counter, you run three tests
+// (weigh it, listen to it, ask what it misses), then name a price
+// before their patience snaps. Replay comes from systems, not
+// promises: each run deals a different pantheon, every power you
+// resell leaks into the shop (buy too much thunder and it rains
+// indoors), and the one relic you keep becomes your next run's
+// starting power. The scope is a small 2D game: one shop, one
+// counter, a deck of gods.
+//
+// This replaces the earlier entry "Crumb & Riddle" (a riddle-order
+// bakery) with a wholly different game: different setting, different
+// verbs, different replay systems.
 
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
-// The entry: exactly four lines, 1-800 characters, plain text.
+// The entry: exactly four lines, 1-800 characters, at most 120 words,
+// plain text.
 const ENTRY =
-  "Name: Crumb & Riddle\n" +
-  "Hook: You run the only bakery in town where every customer orders in riddles, and a wrong bake costs you the day's reputation.\n" +
-  "Core loop: Read a riddle, pick one of twelve doughs and one of twenty fillings, and slide the loaf into the oven before the customer's patience runs out.\n" +
-  "Why replay: Each morning deals a fresh deck of riddles and a new crowd shaped by yesterday's reviews, and a festival every tenth day unlocks a secret dough, so no two days ever bake the same.";
+  "Name: Secondhand Divinity\n" +
+  "Hook: Retired gods pawn their powers for rent money, and every relic you buy still remembers being divine.\n" +
+  "Core loop: A god slides a relic across the counter; you run three tests — weigh it, listen to it, ask what it misses — then name a price before their patience snaps.\n" +
+  "Why replay: Each run deals a different pantheon, and every power you resell leaks into the shop — buy too much thunder and it rains indoors — while the one relic you keep becomes your next run's starting power.";
 
 // The gate the house scorer enforces: UTF-8 text of 1 to 800
 // characters, not only white space.
@@ -33,6 +40,11 @@ function validate(text: string): void {
   if (text.length < 1 || text.length > 800) {
     throw new Error(
       `entry must be 1-800 characters, got ${text.length}`,
+    );
+  }
+  if (text.split(/\s+/).filter(Boolean).length > 120) {
+    throw new Error(
+      `entry must be at most 120 words, got ${text.split(/\s+/).filter(Boolean).length}`,
     );
   }
   if (text.trim().length === 0) {
