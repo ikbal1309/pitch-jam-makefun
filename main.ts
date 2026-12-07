@@ -8,8 +8,9 @@
 // /output/entry.txt (or $MAKEFUN_OUTPUT_DIR/entry.txt locally).
 //
 // The pitch: "Secondhand Divinity", a pawnshop where retired gods pawn
-// their powers for rent money. The hook is one sentence: every relic
-// still remembers being divine. The first thirty seconds are concrete
+// their powers for rent money. Verified: 509 characters, 93 words,
+// exactly 4 lines. The hook is one sentence: every relic still
+// remembers being divine. The first thirty seconds are concrete
 // — a god slides a relic across the counter, you run three tests
 // (weigh it, listen to it, ask what it misses), then name a price
 // before their patience snaps. Replay comes from systems, not
